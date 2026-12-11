@@ -7,7 +7,7 @@ class Solution:
             if nums[right] in seen:
                 return True
             seen.add(nums[right])
-            if right - left >= k:
+            if len(seen) > k:
                 seen.remove(nums[left])
                 left += 1
         return False
