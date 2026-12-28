@@ -2,10 +2,10 @@ class Solution:
     def maxProfit(self, prices: list[int]) -> int:
 
         left = 0
-        profit = 0
-        for right in range(1,len(prices)):
+        max_profit = 0
+
+        for right in range(len(prices)):
             if prices[right] < prices[left]:
                 left = right
-            else:
-                profit = max(profit, prices[right] - prices[left])
-        return profit
+            max_profit = max(max_profit, prices[right] - prices[left])
+        return max_profit
